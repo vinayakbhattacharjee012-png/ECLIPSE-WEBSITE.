@@ -1,0 +1,215 @@
+.font-display{font-family:"Space Grotesk",Inter,ui-sans-serif,system-ui,sans-serif}
+html{scroll-behavior:smooth}
+.site-page{animation:pagein .35s ease-out both}
+@keyframes pagein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes slidein{from{transform:translateX(100%)}to{transform:none}}
+.eclipse-ring{border:1px solid rgba(167,139,250,.18);box-shadow:0 0 120px 10px rgba(139,92,246,.12) inset,0 0 0 40px rgba(139,92,246,.025),0 0 0 90px rgba(139,92,246,.015)}
+
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.reveal-in{opacity:1;transform:none}
+.hero-in{opacity:0;animation:heroin .8s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes heroin{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.grad-shift{background-size:200% 100%;animation:gradshift 6s ease-in-out infinite alternate}
+@keyframes gradshift{to{background-position:100% 0}}
+.float-slow{animation:floaty 14s ease-in-out infinite alternate}
+/* Tailwind v4 positions with the separate `translate` property, so animating `transform` composes with it */
+@keyframes floaty{to{transform:translate(40px,24px) scale(1.06)}}
+.eclipse-ring{animation:ringpulse 7s ease-in-out infinite}
+@keyframes ringpulse{50%{opacity:.55;transform:scale(1.04)}}
+@media(prefers-reduced-motion:reduce){.reveal,.hero-in{opacity:1;transform:none;animation:none;transition:none}.grad-shift,.float-slow,.eclipse-ring{animation:none}}
+.pop-in{animation:popin .16s ease-out both;transform-origin:top right}
+@keyframes popin{from{opacity:0;transform:translateY(-4px) scale(.97)}to{opacity:1;transform:none}}
+.fade-in{animation:fadein .18s ease-out both}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+/* theme variants: background tone only; the purple/violet brand colours stay constant */
+html[data-theme=midnight] body{background:radial-gradient(900px 480px at 0% -20%,rgba(99,102,241,.14),transparent 60%),#070912}
+html[data-theme=plum] body{background:radial-gradient(900px 480px at 0% -20%,rgba(217,70,239,.12),transparent 60%),#0d0810}
+html[data-density=compact] .py-20{padding-block:3rem}html[data-density=compact] .py-24,html[data-density=compact] .py-16{padding-block:2.5rem}html[data-density=compact] .py-14,html[data-density=compact] .py-12{padding-block:2rem}html[data-density=compact] .space-y-24>:not(:last-child){margin-block-end:3.5rem}
+html[data-motion=reduced] .reveal,html[data-motion=reduced] .hero-in{opacity:1;transform:none;animation:none;transition:none}
+html[data-motion=reduced] *,html[data-motion=reduced] *::before,html[data-motion=reduced] *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+.bar-grow{transform-origin:bottom;animation:bargrow .5s ease-out both}
+@keyframes bargrow{from{transform:scaleY(.1);opacity:0}to{transform:none;opacity:1}}
+.draw-line{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.1s ease-out forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.flow-line{background:linear-gradient(90deg,transparent,#8B5CF6,#D946EF,transparent);background-size:200% 100%;animation:flow 2.4s linear infinite}
+@keyframes flow{to{background-position:-200% 0}}
+@media(prefers-reduced-motion:reduce){.bar-grow,.draw-line,.flow-line{animation:none;stroke-dashoffset:0}}
+html[data-motion=reduced] .bar-grow,html[data-motion=reduced] .draw-line,html[data-motion=reduced] .flow-line{animation:none;stroke-dashoffset:0}
+/* server showcase marquee: transform-only animation, pauses on hover/focus/button, static + scrollable when motion is reduced */
+@keyframes marquee{to{transform:translate3d(-50%,0,0)}}
+.showcase-track{animation:marquee var(--dur,60s) linear infinite;will-change:transform}
+.showcase:hover .showcase-track,.showcase:focus-within .showcase-track,.showcase[data-paused] .showcase-track{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.showcase-track{animation:none}.showcase{overflow-x:auto;mask-image:none!important}}
+html[data-motion=reduced] .showcase-track{animation:none!important}
+html[data-motion=reduced] .showcase{overflow-x:auto;mask-image:none!important}
+.doc-step{transition:transform .25s,border-color .25s,box-shadow .25s}.doc-step:hover{transform:translateY(-2px);border-color:rgba(139,92,246,.5);box-shadow:0 8px 24px -12px rgba(139,92,246,.45)}
+@media(prefers-reduced-motion:reduce){.doc-step:hover{transform:none}}
+
+/* ECLIPSE mark: CSS-only animation (see src/site/brand.tsx). Transform/opacity/dashoffset only. */
+.em-ring{stroke-dasharray:578;stroke-dashoffset:578;animation:emdraw 1.6s cubic-bezier(.6,0,.2,1) .15s both}
+@keyframes emdraw{to{stroke-dashoffset:0}}
+.em-cres{transform-box:view-box;transform-origin:100px 100px;opacity:0;animation:emcres 1.1s cubic-bezier(.2,.7,.2,1) .7s both}
+@keyframes emcres{from{opacity:0;transform:scale(.9) rotate(-14deg)}to{opacity:1;transform:none}}
+.em-glow{animation:emglow 4.5s ease-in-out 1.8s infinite}
+@keyframes emglow{50%{opacity:.4}}
+.em-letter{display:inline-block;opacity:0;transform:translateY(.45em);animation:emletter .6s cubic-bezier(.2,.7,.2,1) both}
+@keyframes emletter{to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.em-ring,.em-cres,.em-glow,.em-letter{animation:none!important;opacity:1;transform:none;stroke-dashoffset:0}}
+
+/* Public homepage refresh — restrained violet glow, stronger hierarchy and tactile feature cards. */
+.group\/hero{isolation:isolate}
+.group\/hero::after{content:"";position:absolute;inset:auto 8% 0;height:1px;background:linear-gradient(90deg,transparent,rgba(167,139,250,.42),rgba(217,70,239,.28),transparent)}
+.group\/hero h1{text-wrap:balance;text-shadow:0 8px 50px rgba(139,92,246,.12)}
+.group\/hero p{max-width:42rem}
+.platform-pillars{position:relative;isolation:isolate}
+.platform-pillars::before{content:"";position:absolute;z-index:-1;inset:12% 0 0;background:radial-gradient(55% 55% at 50% 0%,rgba(139,92,246,.075),transparent 75%);pointer-events:none}
+.pillar-card{background:linear-gradient(155deg,rgba(24,21,34,.96),rgba(13,13,18,.98));box-shadow:0 18px 55px -38px rgba(0,0,0,.9);transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+.pillar-card::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(320px circle at 15% 0%,rgba(139,92,246,.16),transparent 68%);transition:opacity .25s ease}
+.pillar-card:hover{transform:translateY(-5px);border-color:rgba(167,139,250,.48);box-shadow:0 24px 60px -36px rgba(139,92,246,.42)}
+.pillar-card:hover::before{opacity:1}
+.pillar-card>*{position:relative}
+.site-page a:focus-visible,.site-page button:focus-visible{outline:2px solid #C4B5FD;outline-offset:4px}
+@media(max-width:640px){
+  .group\/hero .eclipse-ring{display:none}
+  .group\/hero h1{font-size:clamp(2.65rem,13vw,4.2rem);line-height:1.04}
+  .platform-pillars{padding-block:3.5rem}
+  .pillar-card{min-height:0}
+}
+@media(prefers-reduced-motion:reduce){
+  .pillar-card,.pillar-card::before{transition:none}
+  .pillar-card:hover{transform:none}
+}
+html[data-motion=reduced] .pillar-card,html[data-motion=reduced] .pillar-card::before{transition:none}
+html[data-motion=reduced] .pillar-card:hover{transform:none}
+
+
+/* ── ECLIPSE website visual system · 2026 refresh ───────────────────────── */
+:root{
+  --site-bg:#08080d;
+  --site-surface:#101018;
+  --site-surface-2:#151521;
+  --site-line:rgba(180,166,220,.13);
+  --site-violet:#9b7bff;
+  --site-lilac:#c5b5ff;
+  --site-pink:#e879d5;
+  --site-copy:#aaa8b8;
+}
+body{
+  background:
+    radial-gradient(ellipse 70rem 38rem at 50% -22rem,rgba(117,77,220,.18),transparent 72%),
+    radial-gradient(ellipse 44rem 30rem at 100% 42%,rgba(196,74,190,.055),transparent 70%),
+    var(--site-bg);
+}
+header[data-site-nav]{
+  border-bottom-color:rgba(180,166,220,.09)!important;
+  background:rgba(8,8,13,.76)!important;
+  backdrop-filter:blur(22px) saturate(150%);
+}
+header[data-site-nav]>div{height:72px}
+header[data-site-nav] a,header[data-site-nav] button{transition:color .18s ease,background .18s ease,border-color .18s ease}
+header[data-site-nav] nav a[aria-current=page]{color:#fff;background:rgba(155,123,255,.13)}
+.site-page{min-height:55vh}
+.site-page>section{position:relative}
+.site-page h1,.site-page h2,.site-page h3{letter-spacing:-.035em}
+.site-page h1{line-height:1.06}
+.site-page p{color:var(--site-copy)}
+.site-page a:not([class*=bg-]){text-underline-offset:4px}
+.site-page :is(article,.rounded-2xl,.rounded-3xl)[class*=border]{
+  border-color:var(--site-line);
+}
+.site-page :is(article,.rounded-2xl,.rounded-3xl)[class*=bg-\[\#111114\]]{
+  background:linear-gradient(145deg,rgba(22,20,33,.92),rgba(13,13,19,.96));
+}
+.site-page button,.site-page a{ -webkit-tap-highlight-color:transparent }
+.site-page button:focus-visible,.site-page a:focus-visible{
+  outline:2px solid var(--site-lilac);outline-offset:3px;
+}
+.site-page .font-display{letter-spacing:-.045em}
+.site-page section:not(.group\/hero){scroll-margin-top:92px}
+.group\/hero{
+  min-height:620px;
+  display:flex;align-items:center;
+  background:
+    radial-gradient(ellipse 48rem 30rem at 50% 35%,rgba(117,77,220,.13),transparent 72%),
+    linear-gradient(180deg,rgba(13,11,20,.2),transparent 82%);
+}
+.group\/hero::before{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.28;
+  background-image:linear-gradient(rgba(180,166,220,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(180,166,220,.045) 1px,transparent 1px);
+  background-size:64px 64px;
+  mask-image:linear-gradient(to bottom,black,transparent 88%);
+}
+.group\/hero::after{inset:auto 12% 0}
+.group\/hero .eclipse-ring{
+  width:clamp(19rem,38vw,31rem);height:clamp(19rem,38vw,31rem);
+  border-color:rgba(183,157,255,.22);
+  box-shadow:0 0 100px rgba(124,82,220,.12) inset,0 0 100px rgba(124,82,220,.10);
+}
+.group\/hero h1{
+  max-width:980px;font-size:clamp(3.4rem,8vw,6.9rem);
+  letter-spacing:-.075em;line-height:.98;
+}
+.group\/hero p{font-size:clamp(1rem,1.5vw,1.2rem);line-height:1.8;color:#b5b1c4}
+.group\/hero .hero-in:first-of-type{
+  border-color:rgba(176,148,255,.23);
+  background:rgba(155,123,255,.075);
+  box-shadow:0 0 28px rgba(155,123,255,.06);
+}
+.group\/hero .hero-in a,.group\/hero a{
+  min-height:48px;border-radius:13px;
+}
+.group\/hero .float-slow{filter:saturate(85%)}
+.platform-pillars{padding-top:6.5rem;padding-bottom:6.5rem}
+.platform-pillars .pillar-card{
+  min-height:290px;border-radius:22px;padding:30px;
+  background:linear-gradient(150deg,rgba(24,21,36,.96),rgba(13,13,19,.98));
+}
+.platform-pillars .pillar-card h3{font-size:1.35rem}
+.platform-pillars .pillar-card p{line-height:1.8}
+.site-page .showcase{
+  border-block:1px solid rgba(180,166,220,.09);
+  background:linear-gradient(90deg,rgba(155,123,255,.035),transparent 25%,transparent 75%,rgba(232,121,213,.035));
+}
+.site-page .showcase-track{padding-block:1.2rem}
+.site-page .showcase [class*=rounded-xl]{border-radius:14px}
+.site-page dl[class*=grid]{
+  border-color:rgba(180,166,220,.16);
+  background:rgba(180,166,220,.12);
+  box-shadow:0 24px 80px -60px rgba(155,123,255,.55);
+}
+.site-page dl[class*=grid]>div{background:linear-gradient(145deg,#151420,#0e0e15)}
+.site-page dl[class*=grid] dd{font-size:clamp(2rem,4vw,3rem);letter-spacing:-.07em}
+.site-page .rounded-3xl[class*=shadow]{
+  box-shadow:0 35px 100px -58px rgba(125,88,220,.52);
+}
+.site-page .pillar-card:hover{transform:translateY(-6px)}
+.site-page input,.site-page textarea,.site-page select{
+  background:rgba(9,9,15,.82);border-color:rgba(180,166,220,.18);border-radius:13px;
+}
+.site-page input:focus,.site-page textarea:focus,.site-page select:focus{
+  border-color:rgba(176,148,255,.7);box-shadow:0 0 0 4px rgba(155,123,255,.11);
+}
+.site-page details{background:rgba(17,16,25,.88)}
+.site-page details[open]{border-color:rgba(155,123,255,.3)}
+.site-page summary{cursor:pointer}
+.site-page table{border-color:var(--site-line)}
+.site-page footer{background:#08080d}
+footer{border-color:var(--site-line)!important}
+footer a:hover{color:#fff!important}
+@media(max-width:900px){
+  .group\/hero{min-height:560px}
+  header[data-site-nav]>div{height:64px}
+}
+@media(max-width:640px){
+  .group\/hero{min-height:540px}
+  .group\/hero h1{font-size:clamp(2.9rem,14vw,4.4rem);line-height:1.02}
+  .group\/hero .eclipse-ring{display:none}
+  .platform-pillars{padding-block:3.5rem}
+  .platform-pillars .pillar-card{min-height:0;padding:23px}
+  .site-page section{overflow-wrap:anywhere}
+  .site-page .rounded-3xl{border-radius:20px}
+}
+@media(prefers-reduced-motion:reduce){
+  .group\/hero .eclipse-ring,.group\/hero .float-slow{animation:none}
+}
+html[data-motion=reduced] .group\/hero .eclipse-ring,html[data-motion=reduced] .group\/hero .float-slow{animation:none}
